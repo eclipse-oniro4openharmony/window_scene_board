@@ -89,6 +89,10 @@ const log: LogHelper = LogHelper.getLogHelper(LogDomain.MC, TAG);
 const RECENTLY_PLAYED: string = '最近播放';
 const JUMP_MEDIA: string = 'JumpInMediaCenter';
 const REMOVE_NOTIFICATION_TIME: number = 10 * 60 * 1000;
+// Start of the hashCode of the notifications from the avsession service, which publishes its own media card:
+// <app instance>_<device>_<creator userId 0>_<creator uid 6700>_. creatorUid cannot be used instead, because
+// getAllActiveNotifications returns the uid of the media app in it.
+const AVSESSION_SERVICE_NTF_PREFIX: string = '__0_6700_';
 
 interface SubInfoTS {
   events: string[]
@@ -2510,6 +2514,15 @@ export class CardMediaController {
       };
       // 订阅系统实况窗(按钮)
       await notificationManager.subscribeSystemLiveView(systemLiveViewSubscriber);
+      // Checked last, because the service may publish its card while the request is being built
+      if ((await this.getServiceMediaNtfIds()).length > 0) {
+        log.showInfo('publishMediaNtf skipped: the avsession service already shows a media card');
+        if (this.lastPublishedNtfSessionId === sessionId) {
+          this.lastPublishedNtfSessionId = '';
+          this.lastPublishedCapsuleTitle = '';
+        }
+        return;
+      }
       // 发布通知
       notificationManager.publish(request, publishCallback);
     } catch (err) {
@@ -2518,6 +2531,27 @@ export class CardMediaController {
       this.lastPublishedNtfSessionId = '';
       this.lastPublishedCapsuleTitle = '';
     }
+  }
+
+  /**
+   * Get the media cards that the avsession service has in the notification bar.
+   * They must not be removed as duplicates of a card published here: the service takes the removal
+   * for a dismissal by the user and pauses the media.
+   */
+  private async getServiceMediaNtfIds(): Promise<Array<string>> {
+    let ids: Array<string> = [];
+    try {
+      const ntfList: notificationManager.NotificationRequest[] = await notificationManager.getAllActiveNotifications();
+      ntfList.forEach((ntf) => {
+        // typeCode 2: SysTypeCode.BROADCASTING_CENTER
+        if (ntf.hashCode?.startsWith(AVSESSION_SERVICE_NTF_PREFIX) && ntf.content.systemLiveView?.typeCode === 2) {
+          ids.push(ntf.hashCode);
+        }
+      });
+    } catch (err) {
+      log.showError(`getServiceMediaNtfIds error: ${err?.code} ${err?.message}`);
+    }
+    return ids;
   }
 
   public removeExistedNotification(notifyId: string, forceRemove: boolean = false): void {
@@ -2529,8 +2563,22 @@ export class CardMediaController {
     }
     log.showInfo('removeExistedNotification: ' + notifyId + ', lastNotifyId: ' + CardMediaController.lastNotifyId);
     if (notifyId !== CardMediaController.lastNotifyId && CardMediaController.lastNotifyId != '') {
-      this.postNotificationCancelEvent(CardMediaController.lastNotifyId, 'remove existed');
+      this.removeDuplicateNotification(notifyId, CardMediaController.lastNotifyId);
+      return;
     }
+    CardMediaController.lastNotifyId = notifyId;
+  }
+
+  /**
+   * Keep one of two media cards: the one of the avsession service if only the old card is from it, else the new one
+   */
+  private async removeDuplicateNotification(notifyId: string, oldNotifyId: string): Promise<void> {
+    const serviceIds: Array<string> = await this.getServiceMediaNtfIds();
+    if (serviceIds.includes(oldNotifyId) && !serviceIds.includes(notifyId)) {
+      this.postNotificationCancelEvent(notifyId, 'duplicate of the service card');
+      return;
+    }
+    this.postNotificationCancelEvent(oldNotifyId, 'remove existed');
     CardMediaController.lastNotifyId = notifyId;
   }
 
