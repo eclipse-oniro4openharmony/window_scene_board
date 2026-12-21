@@ -170,9 +170,7 @@ export class FlashlightController extends ToggleBaseViewModel {
   }
 
   handleOneClick(): void {
-    this.getViewData().isOn = !this.getViewData().isOn
     log.showInfo(`handleClick, status: ${this.getViewData().isOn}, waiting:${this.isWaitingLastActionDone}, unavailable:${this.getViewData().isUnavailable}`);
-    this.updateIcon();
     if (this.getViewData().isUnavailable) {
       log.showWarn('unavailable');
       if (this.isBatteryLowerThreshold) {
@@ -180,7 +178,9 @@ export class FlashlightController extends ToggleBaseViewModel {
       }
       return;
     }
-    if (!this.getViewData().isOn) {
+    this.getViewData().isOn = !this.getViewData().isOn;
+    this.updateIcon();
+    if (this.getViewData().isOn) {
       this.postFlashlightLiveEvent(true);
     }
     this.setFlashlightDataStatus(this.getViewData().isOn);
@@ -342,7 +342,7 @@ export class FlashlightController extends ToggleBaseViewModel {
   }
   public updateUIFromCache(): void {
     this.getViewData().isUnavailable = DeviceHelper.isEmulator() || this.mFlashlightDataCache.isUnavailable;
-    //this.getViewData().isOn = this.mFlashlightDataCache.isOn;
+    this.getViewData().isOn = this.mFlashlightDataCache.isOn;
     this.updateIcon();
     log.showInfo(`updateUIFromCache: ${this.getViewData().isUnavailable}, ${this.getViewData().isOn}`);
   }
