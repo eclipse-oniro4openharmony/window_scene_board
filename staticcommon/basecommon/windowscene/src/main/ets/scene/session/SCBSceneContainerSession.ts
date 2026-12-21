@@ -4216,14 +4216,6 @@ export class SCBSceneContainerSession {
       log.showWarn(`onTransitionActiveToRect, bundleName:${this.companionIconInfo?.bundleName}, ` +
         `isAdaptive:${isAdaptiveIcon}`);
       if (!isAdaptiveIcon) {
-        const iconWidth: number = iconRectInfo.width ?? (iconRectInfo.right - iconRectInfo.left);
-        const iconHeight: number = iconRectInfo.height ?? (iconRectInfo.bottom - iconRectInfo.top);
-        const iconRadius: number = iconRectInfo.radius ?? this.companionIconInfo.iconRadius ?? 0;
-        // 圆形桌面图标走 startApp，避免 startCard 从窗口圆角过渡时先方形再变圆
-        if (iconRadius > 0 && iconWidth > 0 && Math.abs(iconWidth - iconHeight) < 1) {
-          this.startApp(iconRectInfo, isTransitionOut);
-          return;
-        }
         this.startCard(iconRectInfo, isTransitionOut);
         return;
       }

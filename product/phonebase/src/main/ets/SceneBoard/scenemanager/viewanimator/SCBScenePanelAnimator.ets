@@ -462,38 +462,37 @@ export class SCBScenePanelAnimator {
    */
   private sceneContainerZoomIn(sceneContainerSession: SCBSceneContainerSession,
     finishCallback: (isInterrupted: boolean)=>void): void {
-    // sceneContainerSession.startOther(); // 默认动画
-    sceneContainerSession.onTransitionInactive();
-    this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerZoomIn');
-    sceneContainerSession.needRenderAlpha.setNeedRenderAlphaWithDfx(1.0, TAG, 'sceneContainerZoomIn',
-      sceneContainerSession.getName());
-    sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(0, 'sceneContainerZoomIn end');
-    finishCallback(false);
-    // animateToForWindow(WindowAnimationType.ZOOM_IN, sceneContainerSession, {
-    //   onFinish: finishCallback
-    // }, {
-    //   curve: curves.springMotion(StartAndExitUtil.getResponse(StartAndExitResponse.OTHER_START), 1.157, 0),
-    // }, () => {
-    //   sceneContainerSession.onTransitionInactive();
-    //   this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerZoomIn');
-    // })
-    // animateTo({
-    //   delay: 20,
-    //   duration: 250,
-    //   curve: Curve.Linear,
-    //   onFinish: () => {
-    //     sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(0, 'sceneContainerZoomIn end');
-    //   }
-    // }, () => {
-    //   sceneContainerSession.needRenderAlpha.setNeedRenderAlphaWithDfx(1.0, TAG, 'sceneContainerZoomIn',
-    //     sceneContainerSession.getName());
-    //   sceneContainerSession.needRenderScale.setScaleXWithDfx(1.0, TAG, 'sceneContainerZoomIn',
-    //     sceneContainerSession.getName());
-    //   sceneContainerSession.needRenderScale.setScaleYWithDfx(1.0, TAG, 'sceneContainerZoomIn',
-    //     sceneContainerSession.getName());
-    //   sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(SCBConstants.MOTION_BLUR_RADIUS,
-    //     'sceneContainerZoomIn');
-    // })
+    sceneContainerSession.startOther(); // 默认动画
+    sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(CommonConstants.getDeviceRadius(), TAG,
+      'sceneContainerZoomIn', sceneContainerSession.getName());
+    animateToForWindow(WindowAnimationType.ZOOM_IN, sceneContainerSession, {
+      onFinish: finishCallback
+    }, {
+      curve: curves.springMotion(StartAndExitUtil.getResponse(StartAndExitResponse.OTHER_START), 1.157, 0),
+    }, () => {
+      sceneContainerSession.onTransitionInactive();
+      // The container clips its content only while it has a radius, the finish callback resets it to 0
+      sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(CommonConstants.getDeviceRadius(), TAG,
+        'sceneContainerZoomIn', sceneContainerSession.getName());
+      this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerZoomIn');
+    })
+    animateTo({
+      delay: 20,
+      duration: 250,
+      curve: Curve.Linear,
+      onFinish: () => {
+        sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(0, 'sceneContainerZoomIn end');
+      }
+    }, () => {
+      sceneContainerSession.needRenderAlpha.setNeedRenderAlphaWithDfx(1.0, TAG, 'sceneContainerZoomIn',
+        sceneContainerSession.getName());
+      sceneContainerSession.needRenderScale.setScaleXWithDfx(1.0, TAG, 'sceneContainerZoomIn',
+        sceneContainerSession.getName());
+      sceneContainerSession.needRenderScale.setScaleYWithDfx(1.0, TAG, 'sceneContainerZoomIn',
+        sceneContainerSession.getName());
+      sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(SCBConstants.MOTION_BLUR_RADIUS,
+        'sceneContainerZoomIn');
+    })
   }
 
   /**
@@ -568,50 +567,64 @@ export class SCBScenePanelAnimator {
     SCBKeyboardManager.getInstance().notifyKeyboardAboveFloatContainerStateChange(true);
     this.vm.getStateCollectionHandler()?.updateBgGrayScaleDisableState(true);
     this.vm.preProcessBlurComponent('sceneContainerTransitionIn');
-    // this.vm.getUiContext()?.animateToImmediately({
-    //   curve: curves.springMotion((this.vm.isNewStyle ?
-    //   StartAndExitUtil.getResponse(StartAndExitResponse.NORMAL_START) : 0.285), 1.157, 0),
-    //   onFinish: () => {
-    sceneContainerSession.onTransitionInactive();
-    this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerTransitionIn');
-    sceneContainerSession.needRenderAlpha.setNeedRenderAlphaWithDfx(1.0, TAG, 'sceneContainerTransitionIn',
-      sceneContainerSession.getName());
-    if (this.vm.isNewStyle && this.vm.getStateCollectionHandler()?.getIconWithBadgeState()) {
-      sceneContainerSession.badgeAlpha = 0.0;
-    }
-    if (sceneContainerSession.isSplitView()) {
-      ViewManagerPolicy.hideView(ViewType.DESKTOP);
-      ViewManagerPolicy.hideView(ViewType.WALLPAPER);
-    }
-    this.vm.getStateCollectionHandler()?.updateIconWithBadgeState(false);
-    sceneContainerSession.iconAlpha = 0.0;
-    homeLog.showWarn('sceneContainerTransitionIn animateToImmediately onFinish');
-    SCBWindowRotateController.getInstance().landscapeStartSync(sceneContainerSession, this.vm.getScreenProperty());
-    performanceMonitor.end(PageDesktopModel.getInstance().
-    getSceneLaunchType(sceneContainerSession.companionIconInfo));
-    performanceMonitor.end('START_APP_ANI_FORM');
-    homeLog.showInfo('raiseAnimateToSchedulePriority:start app end');
-    AnimateToScheduleUtils.raiseAnimateToGCPriority(AnimateToScheduleUtils.VALUE_END);
-    TraceUtil.endAnimTrace(DomainName.HOME, TraceUtil.CORE_METHOD_START_APP_ANI, TraceUtil.CUSTOM_ANIMATOR_PREFIX);
-    homeLog.showWarn(`${TraceUtil.CORE_METHOD_START_APP_ANI}:end`);
-    LauncherAnimUtil.setIsUIBusy(TAG, false);
-    sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(0, 'sceneContainerTransitionIn end');
-    SCBTransitionManager.getInstance().reduceStartExitAnimationCount('sceneContainerTransitionIn end');
-    sceneContainerSession.transitionInFinishIfNeed(animationNum);
-    if (ENABLE_FORCE_CLOSE_HDR) {
-      SCBScreenSessionManager.getInstance().setForceCloseHdr(false);
-    }
-    SCBKeyboardManager.getInstance().removeUnInterruptableAnimationCallbackFlag();
-    if (!this.vm.getDataCollectionHandler()?.getIsTouchableByNavBar()) {
-      SCBKeyboardManager.getInstance().notifyKeyboardAboveFloatContainerStateChange(false);
-    }
-    //   },
-    // }, () => {
-    //   sceneContainerSession.onTransitionInactive();
-    //   this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerTransitionIn');
-    // })
-    // this.vm.getUiContext()?.animateTo({ ... alpha anim ... })
-    // animateToImmediately({ ... iconAlpha anim ... })
+    this.vm.getUiContext()?.animateToImmediately({
+      curve: curves.springMotion((this.vm.isNewStyle ?
+      StartAndExitUtil.getResponse(StartAndExitResponse.NORMAL_START) : 0.285), 1.157, 0),
+      onFinish: () => {
+        homeLog.showWarn('sceneContainerTransitionIn animateToImmediately onFinish');
+        if (sceneContainerSession.isSplitView()) {
+          ViewManagerPolicy.hideView(ViewType.DESKTOP);
+          ViewManagerPolicy.hideView(ViewType.WALLPAPER);
+        }
+        SCBWindowRotateController.getInstance().landscapeStartSync(sceneContainerSession, this.vm.getScreenProperty());
+        performanceMonitor.end(PageDesktopModel.getInstance().
+        getSceneLaunchType(sceneContainerSession.companionIconInfo));
+        performanceMonitor.end('START_APP_ANI_FORM');
+        homeLog.showInfo('raiseAnimateToSchedulePriority:start app end');
+        AnimateToScheduleUtils.raiseAnimateToGCPriority(AnimateToScheduleUtils.VALUE_END);
+        TraceUtil.endAnimTrace(DomainName.HOME, TraceUtil.CORE_METHOD_START_APP_ANI, TraceUtil.CUSTOM_ANIMATOR_PREFIX);
+        homeLog.showWarn(`${TraceUtil.CORE_METHOD_START_APP_ANI}:end`);
+        LauncherAnimUtil.setIsUIBusy(TAG, false);
+        sceneContainerSession.needRenderMotionBlur.setMotionBlurRadius(0, 'sceneContainerTransitionIn end');
+        SCBTransitionManager.getInstance().reduceStartExitAnimationCount('sceneContainerTransitionIn end');
+        sceneContainerSession.transitionInFinishIfNeed(animationNum);
+        if (ENABLE_FORCE_CLOSE_HDR) {
+          SCBScreenSessionManager.getInstance().setForceCloseHdr(false);
+        }
+        SCBKeyboardManager.getInstance().removeUnInterruptableAnimationCallbackFlag();
+        if (!this.vm.getDataCollectionHandler()?.getIsTouchableByNavBar()) {
+          SCBKeyboardManager.getInstance().notifyKeyboardAboveFloatContainerStateChange(false);
+        }
+      }
+    }, () => {
+      sceneContainerSession.onTransitionInactive();
+      // The container clips its content only while it has a radius, the finish callback resets it to 0
+      sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(CommonConstants.getDeviceRadius(), TAG,
+        'sceneContainerTransitionIn', sceneContainerSession.getName());
+      this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerTransitionIn');
+    })
+    // Cross-fade from the icon to the window, with the timing of secondarySceneTransitionIn
+    this.vm.getUiContext()?.animateTo({
+      delay: 15,
+      duration: 50,
+      curve: Curve.Linear,
+      onFinish: () => {
+        this.vm.getStateCollectionHandler()?.updateIconWithBadgeState(false);
+      }
+    }, () => {
+      sceneContainerSession.needRenderAlpha.setNeedRenderAlphaWithDfx(1.0, TAG, 'sceneContainerTransitionIn',
+        sceneContainerSession.getName());
+      if (this.vm.isNewStyle && this.vm.getStateCollectionHandler()?.getIconWithBadgeState()) {
+        sceneContainerSession.badgeAlpha = 0.0;
+      }
+    })
+    animateToImmediately({
+      delay: 55,
+      duration: 60,
+      curve: Curve.Linear
+    }, () => {
+      sceneContainerSession.iconAlpha = 0.0;
+    })
   }
 
   /**
