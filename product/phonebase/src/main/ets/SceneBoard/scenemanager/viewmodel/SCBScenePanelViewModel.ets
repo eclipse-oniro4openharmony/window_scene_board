@@ -201,7 +201,7 @@ import lazy {
 } from '@ohos/windowscene/src/main/ets/scene/session/SCBSplitParam';
 import { SCBRotateUtils } from '../utils/SCBRotateUtils';
 import { QuitAppRectViewModel } from '@ohos/pagedesktop/src/main/ets/default/common/viewmodel/QuitAppRectViewModel';
-import { NAVIBarViewModel } from '../../NaviBar/NaviBarModel/NaviBarViewModel';
+import { NAVIBarViewModel } from '../../naviBar/NAVIBarModel/NAVIBarViewModel';
 import { RecentStartScene } from '../../recent/scenepanel/recentpanel/RecentStartScene';
 import { CurrentMemScene, PerformanceReporter } from '@ohos/frameworkcommon/src/main/ets/TsIndex';
 import { OneStepState } from '@ohos/gesturenavigation/src/main/ets/constants/CommonConstants';

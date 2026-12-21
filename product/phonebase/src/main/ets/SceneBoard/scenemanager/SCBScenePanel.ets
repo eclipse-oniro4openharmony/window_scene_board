@@ -250,7 +250,7 @@ import {
   MultiWindowEventConstants
 } from '@ohos/commonconstants/src/main/ets/constants/SCBConstants';
 import { recentDisplayManager } from '@ohos/recents/src/main/ets/TsIndex';
-import { NaviBarChangeType } from '../NaviBar/SCBNaviBarConstants';
+import { NaviBarChangeType } from '../naviBar/SCBNaviBarConstants';
 import { QuitAppRectViewModel } from '@ohos/pagedesktop/src/main/ets/default/common/viewmodel/QuitAppRectViewModel';
 import { RecentAccessibilityUtils } from '../recent/scenepanel/recentpanel/RecentAccessibilityUtils';
 import lazy { ThreeFingerSwiperCallback, TouchBoardGestureManager } from '../touchboardgesture/TouchBoardGestureManager';
@@ -310,7 +310,7 @@ import { SCBMinimizeSceneOpts } from '@ohos/windowscene/src/main/ets/scene/Scene
 import { SCBSceneStartInterceptor, StartInterceptions } from '@ohos/windowscene/src/main/ets/scene/framework/missions/SCBSceneStartInterceptor';
 import lazy { SCBRecentPrepareManager } from './pcmode/SCBRecentPrepareManager';
 import lazy { singleDisplayPocketUtil } from './utils/SingleDisplayPocketUtil';
-import { FloatingNavigationManager } from '../NaviBar/proxy/FloatingNavigationManager';
+import { FloatingNavigationManager } from '../naviBar/proxy/FloatingNavigationManager';
 import transactionManager from '@ohos.transactionManager';
 import lazy {
   SCBSceneWindowAiSplitSwitchUtils,
