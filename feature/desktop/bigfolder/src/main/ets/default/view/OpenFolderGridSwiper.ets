@@ -131,8 +131,6 @@ import { OpenFolderAppBubbleNodeManager } from './node/OpenFolderAppBubbleNodeMa
 
 const TAG = 'OpenFolderGridSwiper';
 const log: LogHelper = LogHelper.getLogHelper(LogDomain.HOME, TAG);
-const BLENDMODE_SRC_OVER: number = 1000;
-const BLENDMODE_DESTINATION_IN: number = 6;
 const DISTANCE_FOLD_OPEN_SWIPER = 5;
 const FOLDER_NAME_TEXT_ID: string = `${TAG}_text_folderName`;
 //文件夹复用入口屏蔽@Reusable
@@ -1521,9 +1519,25 @@ export struct OpenFolderGridSwiper {
             }
             return GestureJudgeResult.CONTINUE;
           })
+          // Fade the pages at the left and right edge while they move: only the alpha of this gradient
+          // is applied to the offscreen layer below, its colour is never drawn
+          if (!this.isHideEdgeEffect()) {
+            Column()
+              .width(StyleConstants.PERCENTAGE_100)
+              .height(StyleConstants.PERCENTAGE_100)
+              .hitTestBehavior(HitTestMode.None)
+              .linearGradient({
+                angle: 90,
+                colors: [
+                  ['rgba(255,255,255,0)', 0], ['rgba(255,255,255,0)', this.getGradientStart()],
+                  ['rgba(255,255,255,1)', this.getGradientEnd()], ['rgba(255,255,255,1)', 1 - this.getGradientEnd()],
+                  ['rgba(255,255,255,0)', 1 - this.getGradientStart()], ['rgba(255,255,255,0)', 1]]
+              })
+              .blendMode(BlendMode.DST_IN, BlendApplyType.OFFSCREEN)
+          }
         }
-        /*.blendMode(this.isHideEdgeEffect() ? BlendMode.NONE : BLENDMODE_DESTINATION_IN,
-          this.isHideEdgeEffect() ? BlendApplyType.FAST : BlendApplyType.OFFSCREEN)*/
+        .blendMode(this.isHideEdgeEffect() ? BlendMode.NORMAL : BlendMode.SRC_OVER,
+          this.isHideEdgeEffect() ? BlendApplyType.FAST : BlendApplyType.OFFSCREEN)
         .clip(this.isSwiperClipForce)
         .onMouse((event?: MouseEvent) => {
           if (event?.button === MouseButton.Right) {
@@ -1555,15 +1569,6 @@ export struct OpenFolderGridSwiper {
       .hitTestBehavior(this.gridSwiperLayout.isInterceptEvent ? HitTestMode.Default : HitTestMode.Block)
       .clip(false)
     }
-    .linearGradient(this.isHideEdgeEffect() ? {
-      colors: []
-    } : {
-      angle: 90,
-      colors: [
-        ['rgba(255,255,255,0)', 0], ['rgba(255,255,255,0)', this.getGradientStart()],
-        ['rgba(255,255,255,1)', this.getGradientEnd()], ['rgba(255,255,255,1)', 1 - this.getGradientEnd()],
-        ['rgba(255,255,255,0)', 1 - this.getGradientStart()], ['rgba(255,255,255,0)', 1]]
-    })
     .scale({
       x: this.editModeViewData.getScale() * this.animateScale,
       y: this.editModeViewData.getScale() * this.animateScale
@@ -1571,7 +1576,6 @@ export struct OpenFolderGridSwiper {
     .translate({
       y: editModeManager.isInEditMode() ? OpenFolderStyleConfig.getInstance().getCompensateTranslateYInEditMode() : 0
     })
-    // .blendMode(this.isHideEdgeEffect() ? BlendMode.NORMAL : BLENDMODE_SRC_OVER)
     .id(`${TAG}_stack_folder`)
     .onDragEnter((event: DragEvent, extraParams?: string) => {
       if (!this.isDrag) {
