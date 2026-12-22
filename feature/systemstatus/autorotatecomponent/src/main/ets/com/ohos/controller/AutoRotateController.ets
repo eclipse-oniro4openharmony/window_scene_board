@@ -21,6 +21,7 @@ import {
   AppStorageUtil,
   DataProperty
 } from '@ohos/basicutils';
+import systemParameterEnhance from '@ohos.systemParameterEnhance';
 import Constants from '../common/Constants';
 import { ToggleBaseViewModel } from '@ohos/controlcentercommon/src/main/ets/toggle/vm/ToggleBaseViewModel';
 import { ScreenSessionAdapter } from '@ohos/systemuicommon/src/main/ets/adapter/ScreenSessionAdapter';
@@ -106,7 +107,9 @@ export class AutoRotateController extends ToggleBaseViewModel {
     super.onStart();
     log.showInfo('onStart');
     if (this.isFirstBoot()) {
-      ScreenSessionAdapter.setScreenOrientationLocked(true);
+      // Locked, unless the product turns auto-rotation on by default.
+      ScreenSessionAdapter.setScreenOrientationLocked(
+        systemParameterEnhance.getSync('const.oniro.auto_rotate_default', '0') !== '1');
     }
     AppStorageUtil.setOrCreate('AutoRotateModel_AutoRotateStatus', this.getViewData(), new DataProperty(true, false));
     this.handleUpdateState();

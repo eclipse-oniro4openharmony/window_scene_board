@@ -231,18 +231,6 @@ export class SCBScreenSessionManager {
     }
   }
 
-  /**
-   * Auto-rotation until the user sets it: off, unless the product turns it on.
-   */
-  private getDefaultAutoRotate(): string {
-    try {
-      return systemParameterEnhance.getSync('const.oniro.auto_rotate_default', SettingsConstants.AUTO_ROTATE_OFF);
-    } catch (e) {
-      log.showError(`getDefaultAutoRotate:${JSON.stringify(e)}`);
-      return SettingsConstants.AUTO_ROTATE_OFF;
-    }
-  }
-
   private getOrientationLockByIpc(): boolean {
     let systemUIContext = GlobalContext.getContext();
     log.showInfo('getOrientationLockByIpc systemUIContext, context: ' + typeof(systemUIContext));
@@ -250,7 +238,7 @@ export class SCBScreenSessionManager {
     try {
       value = settings.getValueSync(systemUIContext,
         settings.general.ACCELEROMETER_ROTATION_STATUS,
-        this.getDefaultAutoRotate());
+        SettingsConstants.AUTO_ROTATE_OFF);
     } catch (e) {
       log.showError(`getValue:${JSON.stringify(e)}`);
     }
