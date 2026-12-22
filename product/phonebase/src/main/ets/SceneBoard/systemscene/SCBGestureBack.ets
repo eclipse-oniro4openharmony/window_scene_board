@@ -82,7 +82,7 @@ export struct SCBGestureBack {
   @StorageProp('isAccessibilityMode') isAccessibilityMode: boolean = false;
   @StorageLink('openFolderStatus') openFolderStatus: number = FeatureConstants.OPEN_FOLDER_STATUS_CLOSE;
   @StorageLink('isInBackGesture') isInBackGesture: boolean = false;
-  @StorageLink('scenePanelState') scenePanelState: ScenePanelState = ScenePanelState.HOME;
+  @StorageLink('scenePanelState') @Watch('updateWatchTouchable') scenePanelState: ScenePanelState = ScenePanelState.HOME;
   @StorageLink('currColorMode') @Watch('onColorModeChange') currColorMode: number =
     GlobalContext.getContext().config.colorMode as number;
   @State imgTranslateX: number = 0;
@@ -258,6 +258,7 @@ export struct SCBGestureBack {
     this.backViewModel?.init(this.persistentId, SCBDefaultZIndex.GESTURE_BACK, this.screenProperty);
     this.backViewModel?.registerRotateAnimaChangeCallBack();
     this.initResponseViewModel();
+    this.updateWatchTouchable();
     let sysSceneSession = SCBSceneSessionManager.getInstance().getSystemSceneSessionWithId(this.persistentId);
     // 默认触发窗口不可见
     if (sysSceneSession) {
@@ -289,6 +290,7 @@ export struct SCBGestureBack {
       if (sysSceneSession) {
         sysSceneSession.setSessionTouchable(isEnable);
       }
+      this.updateWatchTouchable();
       if (!isEnable && this.isInBackGesture) {
         let responseViewModel = this.isLeftGesture ? this.leftResponseViewModel : this.rightResponseViewModel;
         responseViewModel?.onPanGestureActionCancel();
@@ -328,6 +330,14 @@ export struct SCBGestureBack {
     }
     log.showInfo(`initResponseViewModel gestureNavSidWidth = ${this.backViewModel?.gestureNavSidWidth} ` +
       `navSideDistToBottom = ${this.backViewModel?.navSideDistToBottom}`);
+  }
+
+  /** On a watch the edge swipe opens a panel from the face, so the back gesture only listens over an app. */
+  private updateWatchTouchable(): void {
+    if (DeviceHelper.isWatch()) {
+      SCBSceneSessionManager.getInstance().getSystemSceneSessionWithId(this.persistentId)?.setSessionTouchable(
+        this.isGestureEnabled && this.scenePanelState !== ScenePanelState.HOME);
+    }
   }
 
   private onColorModeChange(): void {

@@ -35,6 +35,7 @@ import lazy { OneHandModeBackground } from './onehandmode/OneHandModeBackground'
 import lazy { SCBSingleHandController } from './onehandmode/SCBSingleHandController';
 import { SCBFloatEdgeBarTouchOverlay } from './multiwindow/SCBFloatEdgeBarOverlay';
 import { DeviceHelper } from '@ohos/frameworkwrapper';
+import { WatchShell } from '../watch/WatchShell';
 
 const TAG = 'SCBSceneRegisterManager';
 const log = LogHelper.getLogHelper(LogDomain.WINDOW, TAG);
@@ -53,6 +54,10 @@ const log = LogHelper.getLogHelper(LogDomain.WINDOW, TAG);
 
 @Builder function desktopBuilder($$: SystemSceneBuilderParam) {
   SCBDesktop({persistentId: $$.persistentId, screenProp: $$.screenProp})
+}
+
+@Builder function watchShellBuilder($$: SystemSceneBuilderParam) {
+  WatchShell({ persistentId: $$.persistentId, screenProp: $$.screenProp })
 }
 
 @Builder function bannerBuilder($$: SystemSceneBuilderParam) {
@@ -138,6 +143,10 @@ export class SCBSceneRegisterManager extends AbstractSCBSceneRegisterManager {
 
   public registerSystemSceneBuilder(): void {
     log.info('registerSystemSceneBuilder');
+    if (DeviceHelper.isWatch()) {
+      this.registerWatchSceneBuilder();
+      return;
+    }
     this.systemSceneBuilderMap.set('SCBWallpaper', wallpaperBuilder);
     this.systemSceneBuilderMap.set('SCBDesktop', desktopBuilder);
     this.systemSceneBuilderMap.set('SCBBannerNotification', bannerBuilder);
@@ -161,5 +170,16 @@ export class SCBSceneRegisterManager extends AbstractSCBSceneRegisterManager {
     }
     this.systemSceneBuilderMap.set('CFWKSysDialogDefault', cfwkDialogDefaultBuilder);
     this.systemSceneBuilderMap.set('CFWKSysDialogUpper', cfwkDialogUpperBuilder);
+  }
+
+  /**
+   * A watch has no status bar, dock, navigation bar or lock screen: a scene without a builder is not created.
+   */
+  private registerWatchSceneBuilder(): void {
+    this.systemSceneBuilderMap.set('SCBDesktop', watchShellBuilder);
+    this.systemSceneBuilderMap.set('SCBSysDialogDefault', sysDialogDefaultBuilder);
+    this.systemSceneBuilderMap.set('SCBSysDialogUpper', sysDialogUpperBuilder);
+    this.systemSceneBuilderMap.set('SCBVolumePanel', volumePanelBuilder);
+    this.systemSceneBuilderMap.set('SCBGestureBack', gestureBackBuilder);
   }
 }
