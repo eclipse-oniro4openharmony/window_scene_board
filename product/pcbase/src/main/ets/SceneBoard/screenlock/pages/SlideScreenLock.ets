@@ -30,7 +30,9 @@ import Curves from '@ohos.curves'
 import Constants from '../common/Constants'
 import { RemoteLockController } from '../controller/RemoteLockController';
 import osAccount from '@ohos.account.osAccount';
-import ScreenLockThemeManager from '@ohos/screenlockwidget/src/main/ets/common/theme/ScreenLockThemeManager';
+import ScreenLockThemeManager, {
+  DEFAULT_SANDBOX_THEME_QUALIFIER
+} from '@ohos/screenlockwidget/src/main/ets/common/theme/ScreenLockThemeManager';
 import { IThemeParam, LockscreenThemeConfig } from '@ohos/screenlockwidget/src/main/ets/common/WidgetParam';
 import ClockWidget from '../component/clock/ClockWidget';
 import LockScreenAnimationController from '../common/LockScreenAnimationController';
@@ -449,6 +451,11 @@ export default struct SlideScreenLock {
     log.showInfo(`Update screen lock theme params: ${JSON.stringify(themeParam?.clock)}`);
     this.themeClockParam = themeParam?.clock;
     this.updateClockParam();
+  }
+
+  // Tablets support multi scene themes, for which the theme manager calls this instead of onThemeActivate
+  onMultiThemeActivate(themeParams: Map<string, LockscreenThemeConfig>): void {
+    this.onThemeActivate(themeParams.get(DEFAULT_SANDBOX_THEME_QUALIFIER));
   }
 
   private getScreenHeight(): number {

@@ -277,6 +277,10 @@ export struct SCBScreen {
       log.showError('invalid width: ' + this.scbScreenProperty.width + 'invalid height: ' + this.scbScreenProperty.height);
       return;
     }
+    if (this.isTabletRotation(reason)) {
+      this.rotateTabletScreen(screenProperty);
+      return;
+    }
     AnimateToScheduleUtils.raiseAnimateRotationToCPUPriority(0);
     this.rotationAnimCnt++;
     if (reason === SCBPropertyChangeReason.ROTATION) {
@@ -322,6 +326,53 @@ export struct SCBScreen {
     }
   }
 
+  // The laptop shell on a tablet (window PC mode switch) uses the whole-screen rotation policy of the pad shell.
+  private isTabletRotation(reason: SCBPropertyChangeReason): boolean {
+    return DeviceHelper.is2In1DevicePcType() && this.screenSession.isRotateScreenPolicy() &&
+      (reason === SCBPropertyChangeReason.FOLD_SCREEN_ROTATION ||
+        reason === SCBPropertyChangeReason.FOLD_LANDSCAPE_START ||
+        reason === SCBPropertyChangeReason.PAGE_ROTATION);
+  }
+
+  // Turn the screen node only. Everything inside sees an unrotated display of the new size, so for the desktop,
+  // the dock and the windows a rotation is the same as a resolution change.
+  private rotateTabletScreen(screenProperty: SCBScreenProperty): void {
+    const screenId: number = this.screenSession.session.screenId;
+    let physicalProperty: SCBScreenProperty = screenProperty.getCopy();
+    physicalProperty.screenId = screenId;
+    const isSideways: boolean = physicalProperty.rotation === RotationConstants.ROTATION_90 ||
+      physicalProperty.rotation === RotationConstants.ROTATION_270;
+    const offset: number = isSideways ? (physicalProperty.width - physicalProperty.height) / 2 : 0;
+    physicalProperty.updateTranslate(-offset, offset);
+    let contentProperty: SCBScreenProperty = physicalProperty.getCopy();
+    contentProperty.rotation = 0;
+    contentProperty.updateTranslate(0, 0);
+    log.showInfo('rotateTabletScreen: ' + physicalProperty.getLogString());
+
+    const manager: SCBScreenSessionManager = SCBScreenSessionManager.getInstance();
+    manager.updateScreenRotationProperty(physicalProperty);
+    transactionManager.openSyncTransaction();
+    this.physicalScreenProperty.copy(physicalProperty);
+    // copy() skips this field. 1: rotation 0 is landscape.
+    this.scbScreenProperty.defaultScreenOrientation = isSideways ? 1 : 0;
+    // The scene panel shares scbScreenProperty and needs its old size here, so update it afterwards.
+    manager.notifyScenePanelActiveModeChange(contentProperty);
+    this.scbScreenProperty.copy(contentProperty);
+    SCBSceneSessionManager.getInstance().notifySystemSceneToUpdateFoldMode(contentProperty,
+      SCBPropertyChangeReason.FOLD_LANDSCAPE_START);
+    transactionManager.closeSyncTransaction();
+  }
+
+  // Start in the default (landscape) rotation. A tablet lying flat reports no rotation of its own.
+  private applyTabletDefaultRotation(): void {
+    if (!DeviceHelper.is2In1DevicePcType() || !this.screenSession.isRotateScreenPolicy()) {
+      return;
+    }
+    this.screenSession.rotationChangeByScreen(this.screenSession.getScreenDefaultRotation(),
+      'laptop mode default rotation', false, true);
+    this.screenSession.sensorScreenProperty.copy(this.screenSession.scbScreenProperty);
+  }
+
   onScreenPowerStatusChange(displayPowerEvent: number, eventStatus: number, reason: number) {
     log.showInfo(`onScreenPowerStatusChange displayPowerEvent: ${displayPowerEvent}` +
       `, eventStatus: ${eventStatus}, reason: ${reason}`);
@@ -335,9 +386,11 @@ export struct SCBScreen {
     this.scbScreenProperty.screenId = this.screenSession.session.screenId;
     this.scbScreenProperty.copyBounds(this.screenSession.physicalBounds);
     this.physicalScreenProperty.copyBounds(this.screenSession.physicalBounds);
-    this.screenSession.defaultScreenOrientation = 1;
-    this.scbScreenProperty.defaultScreenOrientation = 1;
-    this.physicalScreenProperty.defaultScreenOrientation = 1;
+    // The panel of a tablet is portrait, the panel of a laptop is landscape.
+    const orientation: number = DeviceHelper.is2In1DevicePcType() ? 0 : 1;
+    this.screenSession.defaultScreenOrientation = orientation;
+    this.scbScreenProperty.defaultScreenOrientation = orientation;
+    this.physicalScreenProperty.defaultScreenOrientation = orientation;
     this.statusBarPluginNameArray = PluginSlot.STATUS_BAR_PC.get(PluginPosition.POSITION_LEFT)!.concat(
       PluginSlot.STATUS_BAR_PC.get(PluginPosition.POSITION_RIGHT)!,
       PluginSlot.STATUS_BAR_PC_CAPSULE_DEFAULT_ORDER);
@@ -359,7 +412,7 @@ export struct SCBScreen {
   }
 
   private getScreenDisplayRotation(): number {
-    return this.getScreenProperty().rotation;
+    return this.physicalScreenProperty.rotation;
   }
 
   private getScreenTranslateOptions() : TranslateOptions {
@@ -626,6 +679,7 @@ export struct SCBScreen {
       needNotify: boolean = true) => {
       this.onScreenPropertyChange(screenProperty, reason);
     })
+    this.applyTabletDefaultRotation();
     this.screenSession.registerScreenPowerStatusChange((displayPowerEvent: number,
       eventStatus: number,
       reason: number) => {

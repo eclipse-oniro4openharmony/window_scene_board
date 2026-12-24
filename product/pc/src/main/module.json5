@@ -6,7 +6,8 @@
     "description": "$string:mainability_description",
     "mainElement": "com.ohos.sceneboard.MainAbility",
     "deviceTypes": [
-      "default"
+      "default",
+      "tablet"
     ],
     "definePermissions": [
       {

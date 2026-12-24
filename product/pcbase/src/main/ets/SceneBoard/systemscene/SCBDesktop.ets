@@ -585,8 +585,9 @@ export struct SCBDesktop {
       case SCBPropertyChangeReason.UNDEFINED:
         break;
       case SCBPropertyChangeReason.CHANGE_MODE:
-        this.workSpaceHeight = screenProperty.height - this.mLayoutViewModel.getSysUITopHeight() -
-        vp2px(PcSmartDockStyleManager.getStyle(screenProperty).mDockHeight);
+        // vp, like every other value of workSpaceHeight
+        this.workSpaceHeight = area.height - this.mLayoutViewModel.getSysUITopHeight() -
+          PcSmartDockStyleManager.getStyle(screenProperty).mDockHeight;
         (this.getContext() as
         common.ServiceExtensionContext)?.eventHub.emit(EventConstants.EVENT_SCREEN_ID_CHANGE);
         PcPageDesktopViewModel.getInstance().placeGridLayoutItems();

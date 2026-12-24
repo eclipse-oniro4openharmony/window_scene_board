@@ -43,7 +43,9 @@ export class SCBSceneRegisterManager extends AbstractSCBSceneRegisterManager {
   public registerSystemSceneBuilder(): void {
     log.info('registerSystemSceneBuilder');
     this.systemSceneBuilderMap.set('SCBFormCenter', formCenterBuilder);
-    if (DeviceHelper.isPcNot2in1Device()) {
+    // A tablet in PC mode uses this lock screen too: the one it shares with its
+    // tablet mode is not part of the open source release.
+    if (DeviceHelper.isPC()) {
       this.systemSceneBuilderMap.set('SCBScreenLock', screenLockBuilder);
     }
   }

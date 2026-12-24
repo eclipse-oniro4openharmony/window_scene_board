@@ -75,7 +75,6 @@ import { NtfPinTopLimitDialogConfigPc } from '@ohos/systemuicommon/src/main/ets/
 import sceneSessionManager from '@ohos.sceneSessionManager';
 import { common } from '@kit.AbilityKit';
 import { ReportFileSizeTimerUtil } from '@ohos/recents/src/main/ets/default/common/ReportFileSizeTimerUtil';
-import lazy { ScreenLockSetUpService } from '@ohos/screenlockcommon/Index';
 import screenSessionManager from '@ohos.screenSessionManager';
 import { SystemUICcmConfig } from '@ohos/systemuicommon/src/main/ets/utils/SystemUICcmConfig';
 import call from '@ohos.telephony.call';
@@ -143,9 +142,9 @@ export default class MainAbilityProxy {
     SystemUIGlobalHelper.appInit(context);
 
     if (DeviceHelper.is2In1DevicePcType()) {
-      // Init screen lock common service & init Numpad
+      // Init Numpad. ScreenLockSetUpService stays off: it serves the shared tablet
+      // lock screen and would disable the services of the PC one.
       AppStorage.setOrCreate('hasVoiceCapability', call.hasVoiceCapability());
-      ScreenLockSetUpService.getInstance().init();
     }
 
     // Init theme service.
@@ -233,9 +232,6 @@ export default class MainAbilityProxy {
       reportIntervalMgr.clearReportInterval();
       // backupEventManager.destroyBackupSubscriber();
       ReportFileSizeTimerUtil.cancelTimer();
-      if (DeviceHelper.is2In1DevicePcType()) {
-        ScreenLockSetUpService.getInstance().release();
-      }
       AppLockManager.getInstance().unregisterAppLock();
       CardLockManager.getInstance().unregisterAppLock();
       log.showInfo('onDestroy success');
