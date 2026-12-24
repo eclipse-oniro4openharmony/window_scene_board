@@ -93,6 +93,8 @@ import { ENABLE_FORCE_CLOSE_HDR } from '@ohos/systemuicommon/src/main/ets/templa
 import { WindowAnimationUtils } from '@ohos/windowscene/src/main/ets/animation/WindowAnimationUtils'
 import { launcherVisualEffectMgr } from '@ohos/launchercommon/Index';
 
+// Not visible, but above 0 to keep the container clipped during the launch animation
+const LAUNCH_END_RADIUS: number = 0.01;
 const TAG = 'SCBScenePanelViewModel';
 const HOME_TAG = 'SCBScenePanelAnimator';
 const homeLog: LogHelper = LogHelper.getLogHelper(LogDomain.HOME, HOME_TAG);
@@ -471,8 +473,9 @@ export class SCBScenePanelAnimator {
       curve: curves.springMotion(StartAndExitUtil.getResponse(StartAndExitResponse.OTHER_START), 1.157, 0),
     }, () => {
       sceneContainerSession.onTransitionInactive();
-      // The container clips its content only while it has a radius, the finish callback resets it to 0
-      sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(CommonConstants.getDeviceRadius(), TAG,
+      // The container clips its content only while it has a radius, the finish callback resets it to 0.
+      // End with square corners: the finish callback comes long after the window has filled the screen
+      sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(LAUNCH_END_RADIUS, TAG,
         'sceneContainerZoomIn', sceneContainerSession.getName());
       this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerZoomIn');
     })
@@ -598,8 +601,9 @@ export class SCBScenePanelAnimator {
       }
     }, () => {
       sceneContainerSession.onTransitionInactive();
-      // The container clips its content only while it has a radius, the finish callback resets it to 0
-      sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(CommonConstants.getDeviceRadius(), TAG,
+      // The container clips its content only while it has a radius, the finish callback resets it to 0.
+      // End with square corners: the finish callback comes long after the window has filled the screen
+      sceneContainerSession.needRenderBorderRadius.setBorderRadiusWithDfx(LAUNCH_END_RADIUS, TAG,
         'sceneContainerTransitionIn', sceneContainerSession.getName());
       this.vm.getPanelManager().onBlurTransitionActive(1.0, 'SCBScenePanel > sceneContainerTransitionIn');
     })
