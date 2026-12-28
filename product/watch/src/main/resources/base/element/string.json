@@ -1,0 +1,48 @@
+{
+  "string": [
+    {
+      "name": "apply_access_bluetooth_reason",
+      "value": "Apply ACCESS_BLUETOOTH permission"
+    },
+    {
+      "name": "continue_mission_waiting",
+      "value": "Handing over\u2026"
+    },
+    {
+      "name": "entry_MainAbility",
+      "value": "SceneBoard"
+    },
+    {
+      "name": "get_installed_bundle_list_reason",
+      "value": "SystemUI GetAllBundleInfo Request"
+    },
+    {
+      "name": "mainability_description",
+      "value": "ETS_Empty Feature Ability"
+    },
+    {
+      "name": "permission_reason_access_near_link",
+      "value": "for accessing the near link interface"
+    },
+    {
+      "name": "permission_reason_bluetooth_local_mac",
+      "value": "Apply ACCESS_BLUETOOTH permission"
+    },
+    {
+      "name": "permission_reason_manage_install",
+      "value": "Used to call methods of pause, resume downloading from appGallery"
+    },
+    {
+      "name": "permission_reason_receive_install",
+      "value": "Used to receive common event of downloading status from appGallery"
+    },
+    {
+      "name": "power_off",
+      "value": "Power off"
+    },
+    {
+      "name": "restart",
+      "value": "Restart"
+    }
+  ]
+}

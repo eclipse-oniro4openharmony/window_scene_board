@@ -170,6 +170,18 @@
       ]
     },
     {
+      "name": "watch_sceneboard",
+      "srcPath": "./product/watch",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
       "name": "phone_sceneboard",
       "srcPath": "./product/phone",
       "targets": [

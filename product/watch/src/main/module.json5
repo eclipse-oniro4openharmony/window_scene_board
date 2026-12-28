@@ -1,0 +1,893 @@
+{
+  "module": {
+    "name": "watch_sceneboard",
+    "type": "entry",
+    "srcEntry": "./ets/Application/AbilityStage.ets",
+    "description": "$string:mainability_description",
+    "mainElement": "com.ohos.sceneboard.MainAbility",
+    "deviceTypes": [
+      "default",
+      "wearable"
+    ],
+    "definePermissions": [
+      {
+        "name": "ohos.permission.ACCESS_CUSTOM_RINGTONE"
+      },
+      {
+        "name": "ohos.permission.GET_EDM_CONFIG",
+        "grantMode": "system_grant",
+        "availableLevel": "system_basic",
+        "provisionEnable": true,
+        "distributedSceneEnable": false
+      },
+      {
+        "name": "ohos.permission.ACCESS_TRUST_LIST_OOBE_MANAGER",
+        "grantMode": "system_grant",
+        "availableLevel": "system_core",
+        "provisionEnable": true,
+        "distributedSceneEnable": false
+      },
+      {
+        "name": "ohos.permission.RECEIVE_BMS_BROKER_MESSAGES",
+        "grantMode": "system_grant",
+        "availableLevel": "system_basic",
+        "provisionEnable": true,
+        "distributedSceneEnable": false
+      },
+      {
+        "name": "ohos.permission.DETECT_GESTURE"
+      }
+    ],
+    "metadata": [
+      {
+        "name": "ArkTSPartialUpdate",
+        "value": "true"
+      },
+      {
+        "name": "action.settings.app.disable_force_stop",
+        "value": "true"
+      },
+      {
+        "name": "action.settings.app.can_not_disable",
+        "value": "true"
+      }
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "extensionAbilities": [
+      {
+        "priority": 5,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home",
+              "flag.home.intent.from.system"
+            ],
+            "actions": [
+              "action.system.home",
+              "com.ohos.action.main"
+            ]
+          }
+        ],
+        "visible": true,
+        "name": "com.ohos.sceneboard.MainAbility",
+        "icon": "$media:icon",
+        "description": "$string:mainability_description",
+        "label": "$string:entry_MainAbility",
+        "srcEntry": "./ets/MainAbility/MainAbility.ets",
+        "type": "service"
+      },
+      {
+        "srcEntry": "./ets/SystemDialog/ExtAbility.ets",
+        "name": "com.ohos.sceneboard.systemdialog",
+        "description": "Takes the system dialogs that services ask for",
+        "type": "service",
+        "exported": true,
+        "permissions": [
+          "ohos.permission.START_SYSTEM_DIALOG"
+        ]
+      },
+      {
+        "name": "PoweroffAbility",
+        "srcEntry": "./ets/SystemDialog/PoweroffAbility.ets",
+        "description": "Restart and power off",
+        "exported": false,
+        "type": "sysDialog/common",
+        "permissions": [
+          "ohos.permission.REBOOT"
+        ]
+      }
+    ],
+    "requestPermissions": [
+      // acl
+      {
+        "name": "ohos.permission.MANAGE_SHORTCUTS"
+      },
+      {
+        "name": "ohos.permission.UNINSTALL_CLONE_BUNDLE"
+      },
+      {
+        "name": "ohos.permission.START_SHORTCUT"
+      },
+      {
+        "name": "ohos.permission.INJECT_INPUT_EVENT"
+      },
+      {
+        "name": "ohos.permission.PRELOAD_APPLICATION"
+      },
+      {
+        "name": "ohos.permission.ACCESS_PIN_AUTH"
+      },
+      {
+        "name": "ohos.permission.ACCESS_SCREEN_LOCK_INNER"
+      },
+      {
+        "name": "ohos.permission.ACCESS_SCREEN_LOCK"
+      },
+      {
+        "name": "ohos.permission.ACCESS_USER_AUTH_INTERNAL"
+      },
+      {
+        "name": "ohos.permission.BUNDLE_ACTIVE_INFO"
+      },
+      {
+        "name": "ohos.permission.CAPTURE_SCREEN"
+      },
+      {
+        "name": "ohos.permission.GET_TELEPHONY_STATE"
+      },
+      {
+        "name": "ohos.permission.GET_WALLPAPER"
+      },
+      {
+        "name": "ohos.permission.INSTALL_BUNDLE"
+      },
+      {
+        "name": "ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS_EXTENSION"
+      },
+      {
+        "name": "ohos.permission.LISTEN_BUNDLE_CHANGE"
+      },
+      {
+        "name": "ohos.permission.MANAGE_AUDIO_CONFIG"
+      },
+      {
+        "name": "ohos.permission.MANAGE_USER_IDM"
+      },
+      {
+        "name": "ohos.permission.MANAGE_BLUETOOTH"
+      },
+      {
+        "name": "ohos.permission.MANAGE_CAMERA_CONFIG"
+      },
+      {
+        "name": "ohos.permission.MANAGE_LOCAL_ACCOUNTS"
+      },
+      {
+        "name": "ohos.permission.MANAGE_MEDIA_RESOURCES"
+      },
+      {
+        "name": "ohos.permission.MANAGE_MISSIONS"
+      },
+      {
+        "name": "ohos.permission.MANAGE_SECURE_SETTINGS"
+      },
+      {
+        "name": "ohos.permission.MANAGE_SETTINGS"
+      },
+      {
+        "name": "ohos.permission.MANAGE_WIFI_CONNECTION"
+      },
+      {
+        "name": "ohos.permission.MODIFY_AUDIO_SETTINGS"
+      },
+      {
+        "name": "ohos.permission.NOTIFICATION_CONTROLLER"
+      },
+      {
+        "name": "ohos.permission.PERMISSION_USED_STATS"
+      },
+      {
+        "name": "ohos.permission.REBOOT"
+      },
+      {
+        "name": "ohos.permission.REQUIRE_FORM"
+      },
+      {
+        "name": "ohos.permission.RUNNING_LOCK"
+      },
+      {
+        "name": "ohos.permission.SET_WALLPAPER"
+      },
+      {
+        "name": "ohos.permission.START_ABILITIES_FROM_BACKGROUND"
+      },
+      {
+        "name": "ohos.permission.ABILITY_BACKGROUND_COMMUNICATION"
+      },
+      {
+        "name": "ohos.permission.START_INVISIBLE_ABILITY"
+      },
+      {
+        "name": "ohos.permission.STORAGE_MANAGER"
+      },
+      {
+        "name": "ohos.permission.SUBSCRIBE_SWING_ABILITY"
+      },
+      {
+        "name": "ohos.permission.UPDATE_CONFIGURATION"
+      },
+      {
+        "name": "ohos.permission.GET_BLUETOOTH_PEERS_MAC"
+      },
+      {
+        "name": "ohos.permission.GET_BLUETOOTH_LOCAL_MAC",
+        "reason": "$string:permission_reason_bluetooth_local_mac",
+        "usedScene": {
+          "abilities": [
+            "com.ohos.settings.MainAbility"
+          ]
+        }
+      },
+      {
+        "name": "ohos.permission.USE_USER_IDM"
+      },
+      {
+        "name": "ohos.permission.CONNECTIVITY_INTERNAL"
+      },
+      {
+        "name": "ohos.permission.SET_TELEPHONY_STATE"
+      },
+      {
+        "name": "ohos.permission.ACCESS_SERVICE_DM"
+      },
+      {
+        "name": "ohos.permission.INSTANTSHARE_SWITCH_CONTROL"
+      },
+      {
+        "name": "ohos.permission.UPDATE_MIGRATE"
+      },
+      {
+        "name": "ohos.permission.PROXY_AUTHORIZATION_URI"
+      },
+      {
+        "name": "ohos.permission.ACCESS_LOWPOWER_MANAGER"
+      },
+      {
+        "name": "ohos.permission.ACTIVATE_THEME_PACKAGE"
+      },
+      {
+        "name": "ohos.permission.ACCESS_SYSTEM_SETTINGS"
+      },
+      {
+        // 通知中心用于系统迁移/双克隆单场景恢复延迟安装应用的开关 事件监听位置：NotificationRestoreManager#subscriberDelayedRestore()
+        "name": "ohos.permission.START_RESTORE_NOTIFICATION"
+      },
+      {
+        // 通知中心用于DH应用系统迁移/双克隆单场景恢复延迟安装应用的开关 事件监听位置：NotificationRestoreManager#subscriberDeliverRestoreStart()
+        "name": "ohos.permission.RECEIVE_BMS_BROKER_MESSAGES"
+      },
+      {
+        "name": "ohos.permission.ACCESS_APP_LOCK"
+      },
+      {
+        // 通知中心用于监听应用加锁状态隐藏通知内容 事件监听位置：AppProtectedVm#init()
+        "name": "ohos.permission.READ_APP_LOCK"
+      },
+      {
+        "name": "ohos.permission.MANAGE_APP_INSTALL_INFO",
+        "reason": "$string:permission_reason_manage_install",
+        "usedScene": {
+          "abilities": [
+            "MainAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        "name":"ohos.permission.RECEIVE_APP_INSTALL_INFO_CHANGE",
+        "reason": "$string:permission_reason_receive_install",
+        "usedScene": {
+          "abilities": [
+            "MainAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        "name": "ohos.permission.CHANGE_ABILITY_ENABLED_STATE"
+      },
+      {
+        "name": "ohos.permission.GET_BUNDLE_RESOURCES"
+      },
+      {
+        "name": "ohos.permission.CONNECT_IME_ABILITY"
+      },
+      {
+        "name": "ohos.permission.GET_SUPER_PRIVACY"
+      },
+      {
+        "name": "ohos.permission.EXECUTE_INSIGHT_INTENT"
+      },
+      {
+        "name": "ohos.permission.POWER_OPTIMIZATION",
+        "usedScene": {
+          "abilities": [
+            "MainAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        "name": "ohos.permission.MANAGE_NEARLINK"
+      },
+      {
+        "name": "ohos.permission.MANAGE_WIFI_HOTSPOT"
+      },
+      {
+        "name": "ohos.permission.PERCEIVE_SMART_POWER_SCENARIO"
+      },
+      {
+        "name": "ohos.permission.PRELOAD_UI_EXTENSION_ABILITY"
+      },
+      {
+        "name": "ohos.permission.BACKUP"
+      },
+      {
+        "name": "ohos.permission.GET_DISPOSED_APP_STATUS"
+      },
+      {
+        "name": "ohos.permission.CONTROL_LOCATION_SWITCH"
+      },
+      {
+        "name": "ohos.permission.RECEIVE_FUSION_MESSAGES"
+      },
+      {
+        "name": "ohos.permission.RECEIVE_UPDATE_MESSAGE"
+      },
+      {
+        "name": "ohos.permission.STORAGE_MANAGER_CRYPT"
+      },
+      {
+        "name": "ohos.permission.GET_ANIM_POLICY"
+      },
+      {
+        // 通知不支持删除权限
+        "name": "ohos.permission.SET_UNREMOVABLE_NOTIFICATION"
+      },
+      {
+        "name": "ohos.permission.OPERATE_FINDNETWORK"
+      },
+      {
+        "name": "ohos.permission.MANAGE_SHUTDOWN_FINDNETWORK"
+      },
+      {
+        "name": "ohos.permission.POWER_MANAGER"
+      },
+      {
+        "name": "ohos.permission.ACCESS_CUSTOM_RINGTONE"
+      },
+      {
+        "name": "ohos.permission.GET_EDM_CONFIG"
+      },
+      {
+        // 读取BMS的thirdPartyAppList.json文件权限
+        "name": "ohos.permission.ACCESS_BUNDLE_DIR"
+      },
+      {
+        // 控制中心读取已用流量数据权限
+        "name": "ohos.permission.GET_NETWORK_STATS"
+      },
+      {
+        // 通知中心设置want拉起原因参数 设置位置：NotificationStarterVm#setLaunchReasonFromNC
+        "name": "ohos.permission.SET_LAUNCH_REASON_MESSAGE"
+      },
+
+      // normal
+      {
+        "name": "ohos.permission.ACCESS_NOTIFICATION_POLICY"
+      },
+      {
+        "name": "ohos.permission.DISCOVER_BLUETOOTH"
+      },
+      {
+        "name": "ohos.permission.VIBRATE"
+      },
+      {
+        "name": "ohos.permission.DISTRIBUTED_DATASYNC",
+        "reason": "$string:continue_mission_waiting",
+        "usedScene": {
+          "abilities": [
+            "MainAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        "name": "ohos.permission.GET_BUNDLE_INFO"
+      },
+      {
+        "name": "ohos.permission.GET_INSTALLED_BUNDLE_LIST",
+        "reason": "$string:get_installed_bundle_list_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryFormAbility"
+          ]
+        }
+      },
+      {
+        "name": "ohos.permission.ACCESS_BLUETOOTH",
+        "reason": "$string:apply_access_bluetooth_reason",
+        "usedScene": {
+          "abilities": [
+            "MainAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        "name": "ohos.permission.GET_BUNDLE_INFO_PRIVILEGED"
+      },
+      {
+        "name": "ohos.permission.GET_NETWORK_INFO"
+      },
+      {
+        "name": "ohos.permission.GET_WIFI_INFO"
+      },
+      {
+        "name": "ohos.permission.GET_WIFI_CONFIG"
+      },
+      {
+        "name": "ohos.permission.SET_WIFI_CONFIG"
+      },
+      {
+        "name": "ohos.permission.INPUT_MONITORING"
+      },
+      {
+        "name": "ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS"
+      },
+      {
+        "name": "ohos.permission.KEEP_BACKGROUND_RUNNING"
+      },
+      {
+        "name": "ohos.permission.SET_WIFI_INFO"
+      },
+      {
+        "name": "ohos.permission.SYSTEM_FLOAT_WINDOW"
+      },
+      {
+        "name": "ohos.permission.USE_BLUETOOTH"
+      },
+      {
+        "name": "ohos.permission.RUNNING_STATE_OBSERVER"
+      },
+      {
+        "name": "ohos.permission.GET_RUNNING_INFO"
+      },
+      {
+        name: "ohos.permission.COMMONEVENT_STICKY"
+      },
+      {
+        "name": "ohos.permission.ACCESS_SERVICE_NAVIGATION_INFO"
+      },
+      {
+        "name": "ohos.permission.ACCESS_NEARLINK",
+        "reason": "$string:permission_reason_access_near_link",
+        "usedScene": {
+          "abilities": [
+            "MainAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        // 陀螺仪权限
+        "name": "ohos.permission.GYROSCOPE"
+      },
+      {
+        "name": "ohos.permission.ACCESS_BIOMETRIC"
+      },
+      {
+        "name": "ohos.permission.VISIBLE_WINDOW_INFO"
+      },
+      {
+        // 实况窗比翎读取手势权限
+        "name": "ohos.permission.DETECT_GESTURE"
+      }
+    ],
+
+//    "requestPermissions": [
+//      //acl
+//      //normal
+//      {
+//        "name": "ohos.permission.MANAGE_SHORTCUTS"
+//      },
+//      {
+//        "name": "ohos.permission.UNINSTALL_CLONE_BUNDLE"
+//      },
+//      {
+//        "name": "ohos.permission.START_SHORTCUT"
+//      },
+//      {
+//        "name": "ohos.permission.INJECT_INPUT_EVENT"
+//      },
+//      {
+//        "name": "ohos.permission.PRELOAD_APPLICATION"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_NOTIFICATION_POLICY"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_PIN_AUTH"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_SCREEN_LOCK_INNER"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_SCREEN_LOCK"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_USER_AUTH_INTERNAL"
+//      },
+//      {
+//        "name": "ohos.permission.BUNDLE_ACTIVE_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.CAPTURE_SCREEN"
+//      },
+//      {
+//        "name": "ohos.permission.DISCOVER_BLUETOOTH"
+//      },
+//      {
+//        "name": "ohos.permission.VIBRATE"
+//      },
+//      {
+//        "name": "ohos.permission.DISTRIBUTED_DATASYNC",
+//        "reason": "$string:continue_mission_waiting",
+//        "usedScene": {
+//          "abilities": [
+//            "MainAbility"
+//          ],
+//          "when": "always"
+//        }
+//      },
+//      {
+//        "name": "ohos.permission.GET_BUNDLE_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.GET_INSTALLED_BUNDLE_LIST",
+//        "reason": "$string:get_installed_bundle_list_reason",
+//        "usedScene": {
+//          "abilities": [
+//            "EntryFormAbility"
+//          ]
+//        }
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_BLUETOOTH",
+//        "reason": "$string:apply_access_bluetooth_reason",
+//        "usedScene": {
+//          "abilities": [
+//            "MainAbility"
+//          ],
+//          "when": "always"
+//        }
+//      },
+//      {
+//        "name": "ohos.permission.GET_BUNDLE_INFO_PRIVILEGED"
+//      },
+//      {
+//        "name": "ohos.permission.GET_NETWORK_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.GET_TELEPHONY_STATE"
+//      },
+//      {
+//        "name": "ohos.permission.GET_WALLPAPER"
+//      },
+//      {
+//        "name": "ohos.permission.GET_WIFI_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.INPUT_MONITORING"
+//      },
+//      {
+//        "name": "ohos.permission.INSTALL_BUNDLE"
+//      },
+//      {
+//        "name": "ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS"
+//      },
+//      {
+//        "name": "ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS_EXTENSION"
+//      },
+//      {
+//        "name": "ohos.permission.KEEP_BACKGROUND_RUNNING"
+//      },
+//      {
+//        "name": "ohos.permission.LISTEN_BUNDLE_CHANGE"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_AUDIO_CONFIG"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_USER_IDM"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_BLUETOOTH"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_CAMERA_CONFIG"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_LOCAL_ACCOUNTS"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_MEDIA_RESOURCES"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_MISSIONS"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_SECURE_SETTINGS"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_SETTINGS"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_WIFI_CONNECTION"
+//      },
+//      {
+//        "name": "ohos.permission.MODIFY_AUDIO_SETTINGS"
+//      },
+//      {
+//        "name": "ohos.permission.NOTIFICATION_CONTROLLER"
+//      },
+//      {
+//        "name": "ohos.permission.PERMISSION_USED_STATS"
+//      },
+//      {
+//        "name": "ohos.permission.REBOOT"
+//      },
+//      {
+//        "name": "ohos.permission.REQUIRE_FORM"
+//      },
+//      {
+//        "name": "ohos.permission.RUNNING_LOCK"
+//      },
+//      {
+//        "name": "ohos.permission.SET_WALLPAPER"
+//      },
+//      {
+//        "name": "ohos.permission.SET_WIFI_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.START_ABILITIES_FROM_BACKGROUND"
+//      },
+//      {
+//        "name": "ohos.permission.ABILITY_BACKGROUND_COMMUNICATION"
+//      },
+//      {
+//        "name": "ohos.permission.START_INVISIBLE_ABILITY"
+//      },
+//      {
+//        "name": "ohos.permission.STORAGE_MANAGER"
+//      },
+//      {
+//        "name": "ohos.permission.SYSTEM_FLOAT_WINDOW"
+//      },
+//      {
+//        "name": "ohos.permission.SUBSCRIBE_SWING_ABILITY"
+//      },
+//      {
+//        "name": "ohos.permission.UPDATE_CONFIGURATION"
+//      },
+//      {
+//        "name": "ohos.permission.USE_BLUETOOTH"
+//      },
+//
+//      {
+//        "name": "ohos.permission.GET_BLUETOOTH_PEERS_MAC"
+//      },
+//      {
+//        "name": "ohos.permission.GET_BLUETOOTH_LOCAL_MAC",
+//        "reason": "$string:permission_reason_bluetooth_local_mac",
+//        "usedScene": {
+//          "abilities": [
+//            "com.ohos.settings.MainAbility"
+//          ]
+//        }
+//      },
+//
+//      {
+//        "name": "ohos.permission.USE_USER_IDM"
+//      },
+//      {
+//        "name": "ohos.permission.CONNECTIVITY_INTERNAL"
+//      },
+//      {
+//        "name": "ohos.permission.SET_TELEPHONY_STATE"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_SERVICE_DM"
+//      },
+//      {
+//        "name": "ohos.permission.INSTANTSHARE_SWITCH_CONTROL"
+//      },
+//      {
+//        "name": "ohos.permission.UPDATE_MIGRATE"
+//      },
+//      {
+//        "name": "ohos.permission.PROXY_AUTHORIZATION_URI"
+//      },
+//      {
+//        "name": "ohos.permission.RUNNING_STATE_OBSERVER"
+//      },
+//      {
+//        "name": "ohos.permission.GET_RUNNING_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_LOWPOWER_MANAGER"
+//      },
+//      {
+//        "name": "ohos.permission.ACTIVATE_THEME_PACKAGE"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_SYSTEM_SETTINGS"
+//      },
+//      {
+//        // 通知中心用于系统迁移/双克隆单场景恢复延迟安装应用的开关 事件监听位置：NotificationRestoreManager#subscriberDelayedRestore()
+//        "name": "ohos.permission.START_RESTORE_NOTIFICATION"
+//      },
+//      {
+//        // 通知中心用于DH应用系统迁移/双克隆单场景恢复延迟安装应用的开关 事件监听位置：NotificationRestoreManager#subscriberDeliverRestoreStart()
+//        "name": "ohos.permission.RECEIVE_BMS_BROKER_MESSAGES"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_APP_LOCK"
+//      },
+//      {
+//        // 通知中心用于监听应用加锁状态隐藏通知内容 事件监听位置：AppProtectedVm#init()
+//        "name": "ohos.permission.READ_APP_LOCK"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_APP_INSTALL_INFO",
+//        "reason": "$string:permission_reason_manage_install",
+//        "usedScene": {
+//          "abilities": [
+//            "MainAbility"
+//          ],
+//          "when": "always"
+//        }
+//      },
+//      {
+//        "name":"ohos.permission.RECEIVE_APP_INSTALL_INFO_CHANGE",
+//        "reason": "$string:permission_reason_receive_install",
+//        "usedScene": {
+//          "abilities": [
+//            "MainAbility"
+//          ],
+//          "when": "always"
+//        }
+//      },
+//      {
+//        "name": "ohos.permission.CHANGE_ABILITY_ENABLED_STATE"
+//      },
+//      {
+//        "name": "ohos.permission.GET_BUNDLE_RESOURCES"
+//      },
+//      {
+//        name: "ohos.permission.COMMONEVENT_STICKY"
+//      },
+//      {
+//        "name": "ohos.permission.CONNECT_IME_ABILITY"
+//      },
+//      {
+//        "name": "ohos.permission.GET_SUPER_PRIVACY"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_SERVICE_NAVIGATION_INFO"
+//      },
+//      {
+//        "name": "ohos.permission.EXECUTE_INSIGHT_INTENT"
+//      },
+//      {
+//        "name": "ohos.permission.POWER_OPTIMIZATION",
+//        "usedScene": {
+//          "abilities": [
+//            "MainAbility"
+//          ],
+//          "when": "always"
+//        }
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_NEARLINK"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_NEARLINK",
+//        "reason": "$string:permission_reason_access_near_link",
+//        "usedScene": {
+//          "abilities": [
+//            "MainAbility"
+//          ],
+//          "when": "always"
+//        }
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_WIFI_HOTSPOT"
+//      },
+//      {
+//        "name": "ohos.permission.PERCEIVE_SMART_POWER_SCENARIO"
+//      },
+//      {
+//        "name": "ohos.permission.PRELOAD_UI_EXTENSION_ABILITY"
+//      },
+//      {
+//        "name": "ohos.permission.BACKUP"
+//      },
+//      {
+//        "name": "ohos.permission.GET_DISPOSED_APP_STATUS"
+//      },
+//      {
+//        "name": "ohos.permission.CONTROL_LOCATION_SWITCH"
+//      },
+//      {
+//        "name": "ohos.permission.RECEIVE_FUSION_MESSAGES"
+//      },
+//      {
+//        // 陀螺仪权限
+//        "name": "ohos.permission.GYROSCOPE"
+//      },
+//      {
+//        "name": "ohos.permission.RECEIVE_UPDATE_MESSAGE"
+//      },
+//      {
+//        "name": "ohos.permission.STORAGE_MANAGER_CRYPT"
+//      },
+//      {
+//        "name": "ohos.permission.GET_ANIM_POLICY"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_BIOMETRIC"
+//      },
+//      {
+//        // 通知不支持删除权限
+//        "name": "ohos.permission.SET_UNREMOVABLE_NOTIFICATION"
+//      },
+//      {
+//        "name": "ohos.permission.OPERATE_FINDNETWORK"
+//      },
+//      {
+//        "name": "ohos.permission.MANAGE_SHUTDOWN_FINDNETWORK"
+//      },
+//      {
+//        "name": "ohos.permission.POWER_MANAGER"
+//      },
+//      {
+//        "name": "ohos.permission.ACCESS_CUSTOM_RINGTONE"
+//      },
+//      {
+//        "name": "ohos.permission.GET_EDM_CONFIG"
+//      },
+//      {
+//        // 读取BMS的thirdPartyAppList.json文件权限
+//        "name": "ohos.permission.ACCESS_BUNDLE_DIR"
+//      },
+//      {
+//        // 控制中心读取已用流量数据权限
+//        "name": "ohos.permission.GET_NETWORK_STATS"
+//      },
+//      {
+//        "name": "ohos.permission.VISIBLE_WINDOW_INFO"
+//      },
+//      {
+//        // 通知中心设置want拉起原因参数 设置位置：NotificationStarterVm#setLaunchReasonFromNC
+//        "name": "ohos.permission.SET_LAUNCH_REASON_MESSAGE"
+//      },
+//      {
+//        // 实况窗比翎读取手势权限
+//        "name": "ohos.permission.DETECT_GESTURE"
+//      }
+//    ]
+  }
+}

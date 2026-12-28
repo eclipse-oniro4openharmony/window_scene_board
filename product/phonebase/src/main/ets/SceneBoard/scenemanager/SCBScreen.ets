@@ -69,7 +69,6 @@ import { DesktopModeEnum, DesktopModeManager, } from '@ohos/launchercommon';
 import { StyleConstants } from '@ohos/launchercommon';
 import { FoldExpandAnimUtils } from '@ohos/launchercommon/Index';
 import { SCBSpecialScenePanel } from './SCBSpecialScenePanel'
-import { WatchRoundMask } from '../watch/WatchRoundMask';
 import curves from '@ohos.curves';
 import { SCBPictureInPictureScenePanel } from './pip/SCBPictureInPictureScenePanel';
 import lazy { SCBFloatingBallPanel } from './floatingball/view/SCBFloatingBallPanel';
@@ -291,8 +290,6 @@ export struct SCBScreen {
   @State keyboardState : KeyboardState = KeyboardState.UNDEFINED;
   @State keyboardPanelSession: SCBKeyboardPanelSession | undefined = undefined;
   private debugCommands = new SCBScreenDebugCommands();
-  private isRoundScreen: boolean = DeviceHelper.isWatch() &&
-    display.getDefaultDisplaySync().screenShape === display.ScreenShape.ROUND;
   @State isInEmergencyOrThermalSafeMode: boolean = false;
   @StorageLink('isShowTipForFloating') isShowTipForFloating: boolean = false;
   @StorageLink('isShowTipForSplit') isShowTipForSplit: boolean = false;
@@ -1833,10 +1830,6 @@ export struct SCBScreen {
         })
         .zIndex(2)
         .blur(this.oneHandModeBoxBlur)
-      if (this.isRoundScreen) {
-        WatchRoundMask({ screenWidth: this.physicalScreenProperty.width, screenHeight: this.physicalScreenProperty.height })
-          .zIndex(4)
-      }
       // 仅在单手模式显示，不影响其他场景
       if (this.enableShowOneHandModeBackground) {
         Stack() {

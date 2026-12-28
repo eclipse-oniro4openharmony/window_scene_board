@@ -1,0 +1,16 @@
+{
+  "name": "watch_sceneboard",
+  "description": "SceneBoard for watches",
+  "version": "1.0.0",
+  "dependencies": {
+    "@ohos/basicutils": "../../staticcommon/basecommon/basicutils",
+    "@ohos/frameworkwrapper": "../../staticcommon/basecommon/frameworkwrapper",
+    "@ohos/frameworkcommon": "../../staticcommon/basecommon/frameworkcommon",
+    "@ohos/componenthelper": "../../staticcommon/basecommon/componenthelper",
+    "@ohos/commonconstants": "../../staticcommon/basecommon/commonconstants",
+    "@ohos/componentanimator": "../../staticcommon/basecommon/componentanimator",
+    "@ohos/windowscene": "../../staticcommon/basecommon/windowscene",
+    "@ohos/systemdialog": "../../feature/systemdialog",
+    "@ohos/systemuicommon": "../../staticcommon/systemuicommon"
+  }
+}
